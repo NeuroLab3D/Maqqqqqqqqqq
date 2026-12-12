@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050d18"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>مدل‌ها | تشریح مغز گوسفند</title><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
+<body data-page="models"><a class="skip" href="#main">پرش به محتوا</a><header class="site" data-header></header>
+<main id="main"><h1 class="pt">مدل‌های سه‌بعدی</h1><p class="lead">یکی از دو مدل را انتخاب کنید تا در تب جدید باز شود. برای برگشتن به سایت، همان تب را ببندید.</p>
+<div class="mdls"><article class="mdl"><span class="mi"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><em>۱</em><h2>مدل اول</h2><p>مدل سه‌بعدی مغز گوسفند. با زدن دکمه‌ی زیر، مدل در یک تب جدید باز می‌شود؛ در آنجا می‌توانید آن را بچرخانید و بزرگ‌نمایی کنید.</p><a class="cta sm" href="https://v2fun.ai/gallery/discover/2131633326158487554?workId=2131633326238179329&share=1" target="_blank" rel="noopener noreferrer">باز کردن مدل اول <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></article><article class="mdl"><span class="mi"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><em>۲</em><h2>مدل دوم</h2><p>مدل سه‌بعدی مغز گوسفند. با زدن دکمه‌ی زیر، مدل در یک تب جدید باز می‌شود؛ در آنجا می‌توانید آن را بچرخانید و بزرگ‌نمایی کنید.</p><a class="cta sm" href="https://www.meshy.ai/s/YhVxuK" target="_blank" rel="noopener noreferrer">باز کردن مدل دوم <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a></article><article class="mdl"><span class="mi"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><em>۳</em><h2>مدل سوم</h2><p>مدل سه‌بعدی مغز گوسفند. این مدل همین‌جا در سایت باز می‌شود؛ می‌توانید آن را بچرخانید و بزرگ‌نمایی کنید.</p><button class="cta sm" id="open3" type="button">مشاهده مدل سوم</button></article></div><dialog class="v3" id="v3" aria-label="مدل سوم"><button class="x" data-close aria-label="بستن">×</button>
+<div class="box"><button class="tb rot" id="rot3" type="button">چرخش خودکار: روشن</button>
+<div class="ld" id="ld3" role="status"><div class="sp"></div><div id="msg3">در حال بارگذاری...</div></div></div></dialog></main>
+<footer class="credit" data-footer></footer>
+<script src="app.js"></script><script type="module">
+const dlg=document.getElementById('v3'),box=dlg.querySelector('.box'),ld=document.getElementById('ld3'),msg=document.getElementById('msg3'),rot=document.getElementById('rot3');
+const FILE='poly.glb';let S=null;
+async function init(){
+ const [T,{OrbitControls},{GLTFLoader}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('three/addons/loaders/GLTFLoader.js')]);
+ const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;box.prepend(r.domElement);
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.01,100),ctl=new OrbitControls(cam,r.domElement);
+ ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;
+ scene.add(new T.AmbientLight(0xffffff,.9),new T.HemisphereLight(0xcfeeff,0x1a2a3a,.8));
+ const k=new T.DirectionalLight(0xffffff,2.2);k.position.set(3,4,5);const f=new T.DirectionalLight(0x7fd8ff,1.1);f.position.set(-4,-1,-3);scene.add(k,f);
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ new ResizeObserver(size).observe(box);
+ S={T,r,scene,cam,ctl,size,GLTFLoader,loaded:false};
+}
+async function load(){
+ const {T,scene,cam,ctl,GLTFLoader}=S,g=await new GLTFLoader().loadAsync(FILE);
+ const o=g.scene,b=new T.Box3().setFromObject(o),sz=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3());
+ o.position.sub(c);const grp=new T.Group();grp.add(o);grp.scale.setScalar(2/(Math.max(sz.x,sz.y,sz.z)||1));scene.add(grp);
+ const rad=new T.Box3().setFromObject(grp).getBoundingSphere(new T.Sphere()).radius,vf=T.MathUtils.degToRad(cam.fov)/2,hf=Math.atan(Math.tan(vf)*cam.aspect),d=rad/Math.sin(Math.min(vf,hf))*1.05;
+ cam.near=d/100;cam.far=d*20;cam.updateProjectionMatrix();ctl.minDistance=d*.3;ctl.maxDistance=d*3;
+ cam.position.set(0,d*.3,d);ctl.target.set(0,0,0);ctl.update();S.loaded=true;
+}
+async function open3(){
+ dlg.showModal();ld.hidden=false;ld.classList.remove('err');msg.textContent='در حال بارگذاری...';
+ try{
+  if(!S)await init();
+  S.size();
+  if(!S.loaded)await load();
+  ld.hidden=true;
+  S.r.setAnimationLoop(()=>{S.ctl.update();S.r.render(S.scene,S.cam)});
+ }catch(e){console.error(e);ld.classList.add('err');msg.textContent='بارگذاری مدل ناموفق بود. مطمئن شوید فایل '+FILE+' کنار index.html آپلود شده و اینترنت وصل است.'}
+}
+document.getElementById('open3').onclick=open3;
+dlg.addEventListener('close',()=>{if(S)S.r.setAnimationLoop(null)});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+rot.onclick=()=>{if(!S)return;S.ctl.autoRotate=!S.ctl.autoRotate;rot.textContent='چرخش خودکار: '+(S.ctl.autoRotate?'روشن':'خاموش')};
+</script></body></html>
